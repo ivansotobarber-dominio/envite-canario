@@ -84,6 +84,68 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
-  <script src="flutter_bootstrap.js" async></script>
+  <script id="envite-bootstrap-entry">
+    (function () {
+      const base = new URL('./', document.baseURI);
+      const worker = new URL('flutter_service_worker.js', base);
+      let finished = false;
+
+      const ownScript = (candidate) => {
+        if (!candidate) return false;
+        try {
+          const url = new URL(candidate.scriptURL);
+          const query = Array.from(url.searchParams.keys());
+          return url.origin === worker.origin && url.pathname === worker.pathname &&
+            (url.search === '' || (query.length === 1 && query[0] === 'v' &&
+              /^[A-Za-z0-9_-]{1,128}$/.test(url.searchParams.get('v'))));
+        } catch (_) { return false; }
+      };
+      const bounded = (promise, milliseconds) => new Promise((resolve) => {
+        const timer = setTimeout(() => resolve(null), milliseconds);
+        Promise.resolve(promise).then((value) => {
+          clearTimeout(timer);
+          resolve(value);
+        }, () => { clearTimeout(timer); resolve(null); });
+      });
+      const retire = async () => {
+        const api = navigator.serviceWorker;
+        if (!api || base.origin !== window.location.origin) return false;
+        const registrations = await bounded(api.getRegistrations(), 800);
+        if (finished || !registrations) return false;
+        const registration = registrations.find((item) => {
+          const scripts = [item.active, item.waiting, item.installing].filter(Boolean);
+          return item.scope === base.href && scripts.length > 0 && scripts.every(ownScript);
+        });
+        if (!registration) return false;
+        const controlled = ownScript(api.controller);
+        await bounded(registration.update(), 1200);
+        if (finished) return false;
+        const removed = await bounded(registration.unregister(), 800);
+        return !finished && controlled && removed === true;
+      };
+      const start = (reload) => {
+        if (finished) return;
+        finished = true;
+        clearTimeout(deadline);
+        if (reload) {
+          try {
+            const key = 'envite.sw-retirement.v1:' + base.pathname;
+            if (window.sessionStorage.getItem(key) !== 'reloaded') {
+              window.sessionStorage.setItem(key, 'reloaded');
+              window.location.reload();
+              return;
+            }
+          } catch (_) {}
+        }
+        const script = document.createElement('script');
+        script.src = new URL('flutter_bootstrap.js', base).href;
+        script.async = true;
+        document.body.appendChild(script);
+      };
+      // Only this entry may reload once; other tabs and cached data stay untouched.
+      const deadline = setTimeout(() => start(false), 3200);
+      retire().then(start, () => start(false));
+    })();
+  </script>
 </body>
 </html>
