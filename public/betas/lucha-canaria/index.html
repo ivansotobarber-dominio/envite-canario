@@ -8,12 +8,12 @@
   <link rel="stylesheet" href="../beta.css?v=20261024-wrapper2">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Lucha Canaria · Terrero experimental</title>
-  <link rel="stylesheet" href="sources/style.css">
+  <link rel="stylesheet" href="sources/style.css?v=sha256-5df26f3207334943be8cb5387eba3bb891d39592cdb4b9c51bfa0b8f5111ca0a">
   <link rel="stylesheet" href="sources/encounter.css">
   <script defer src="sources/engine.js"></script>
   <script defer src="sources/icons.js"></script>
   <script defer src="sources/encounter.js"></script>
-  <script defer src="sources/app.js"></script>
+  <script defer src="sources/app.js?v=sha256-c7d811864755f6bd8612845dcce9a1206ba182e1e8945ccee8d3cd1f7d82edee"></script>
 </head>
 <body class="beta-lucha">
 <main class="game">
@@ -29,7 +29,13 @@
     <div class="fighter-stats blue"><strong>AZUL <span>· Rival</span></strong><div class="resources"><label>Energía <output id="enemy-energy-text"></output><meter id="enemy-energy" min="0" max="10" aria-label="Energía rival"></meter></label><label>Equilibrio <output id="enemy-balance-text"></output><meter id="enemy-balance" min="0" max="10" aria-label="Equilibrio rival"></meter></label></div></div>
   </section>
   <section class="arena" aria-label="Terrero y luchadores">
-    <div class="intent"><span id="intent-label">INTENCIÓN DEL AZUL</span><strong id="intent"></strong></div>
+    <div class="intent">
+      <div class="intent-copy"><span id="intent-label">INTENCIÓN DEL AZUL</span><strong id="intent"></strong></div>
+      <label class="view-picker" hidden>Vista <select id="arena-view"><option value="2d">2D</option><option value="3d" disabled>3D</option></select></label>
+      <span id="view-status" role="status" class="view-status"></span>
+      <button id="view-retry" class="icon-button" aria-label="Reintentar vista 3D" title="Reintentar vista 3D" hidden><span data-icon="rotate-ccw" aria-hidden="true"></span></button>
+    </div>
+    <div id="terrero" class="terrero" data-view="2d">
     <svg id="scene" viewBox="0 0 1000 360" role="img" aria-labelledby="scene-title scene-desc">
       <title id="scene-title">Dos luchadores en el terrero</title><desc id="scene-desc">Representación artística abstracta del intercambio, no demostración técnica.</desc>
       <defs>
@@ -61,6 +67,7 @@
       <g transform="translate(403 155) scale(.78)"><g id="red-figure" class="figure" color="#ba3443"><use href="#body"/></g></g>
       <g transform="translate(597 155) scale(-.78 .78)"><g id="blue-figure" class="figure" color="#285bc0"><use href="#body"/></g></g>
     </svg>
+    </div>
     <div class="pose-labels"><span id="red-pose">En agarre</span><span id="blue-pose">En agarre</span></div>
   </section>
   <section class="exchange" aria-label="Resultado del intercambio"><div id="feedback" role="status" aria-live="polite" aria-atomic="true"><strong id="headline"></strong><p id="detail"></p></div><button id="continue" hidden></button></section>
@@ -68,6 +75,5 @@
   <footer>Mañas, costes y poses: abstracción lúdica. No es un simulador oficial ni una guía técnica.</footer>
 </main>
 <section id="match-summary" class="match-summary" hidden><h1>Resultado del encuentro</h1><p id="match-score"></p><ol id="match-results"></ol><nav><button id="repeat-encounter">Repetir encuentro</button><a href="encuentro.html">Nueva convocatoria</a><a href="index.html">Duelo libre</a></nav></section>
-
 </body>
 </html>
