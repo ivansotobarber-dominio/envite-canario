@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recursos del juego | Juegos Canarios</title><style>
+:root{color-scheme:light;--green:#07483d;--ink:#142f2b;--line:#c9d9d4;--sea:#006052}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fafbf8;font:1rem/1.58 system-ui,sans-serif;overflow-wrap:anywhere}
+header{background:var(--green);color:white;border-bottom:4px solid #efbc57}
+header a{color:white;display:inline-flex;align-items:center;min-height:44px}
+header div,main,footer{width:min(100%,66rem);margin:auto;padding-inline:clamp(1rem,4%,2.5rem)}
+header div,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.2rem 1rem;padding-block:.65rem}
+main{padding-block:1.75rem}footer{border-top:1px solid var(--line);padding-bottom:2rem}
+a{color:var(--sea);text-underline-offset:.2em;text-decoration-thickness:.08em}
+a:hover{text-decoration-thickness:.14em}
+a:focus-visible,summary:focus-visible{outline:3px solid #ba5c00;outline-offset:3px}
+header :focus-visible{outline-color:#ffdc8d}
+h1,h2,h3{line-height:1.22;text-wrap:balance;color:var(--green)}
+h1{font-size:2rem;margin:.5rem 0}h2{font-size:1.35rem;margin:1.4rem 0 .6rem}h3{font-size:1.08rem}
+p{max-width:73ch;margin:.55rem 0 1rem}
+nav.pages{display:flex;flex-wrap:wrap;gap:.2rem 1rem;border-block:1px solid var(--line);margin:1.25rem 0}
+nav.pages a,footer a,article>a,nav li a,summary,details nav a{display:inline-flex;align-items:center;padding:.5rem 0;min-height:44px}
+nav.pages [aria-current]{color:var(--ink);font-weight:750;text-decoration:none;border-bottom:3px solid var(--green)}
+ul{padding:0;margin:0;list-style:none}nav ul,.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:0 1.15rem}
+li,details{min-width:0;border-bottom:1px solid var(--line)}
+nav li a{width:100%}article,section{margin-block:1.5rem}
+article+article{border-top:1px solid var(--line)}
+summary{display:list-item;cursor:pointer;font-weight:650;color:var(--sea)}
+details a{display:inline-block;min-width:44px;min-height:44px;padding:.55rem;text-align:center}
+pre{font: .92rem/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;max-width:100%;margin:1rem 0;padding:1rem;background:#eef3f0;tab-size:2}
+code{overflow-wrap:anywhere}pre code{font:inherit}
+aside{border-left:4px solid #d59522;padding:.5rem 1rem;background:#fff6e2;margin:1rem 0;max-width:74ch}
+:target{scroll-margin-block-start:1rem}article:target h2,section:target h2,pre :target{background:#ffdf92}
+@media(max-width:480px){h1{font-size:1.65rem}h2{font-size:1.22rem}pre{padding:.75rem}main{padding-block:1.2rem}}
+@media print{header,nav,footer,article>a{display:none}pre{background:white}}
+</style></head>
+<body id="inicio"><header><div><a href="/"><strong>Juegos Canarios</strong></a><a href="/como-jugar/">Guía del Envite</a></div></header>
+<main><h1>Recursos del juego</h1><p>Procedencia de las ilustraciones, las fuentes y los componentes de la mesa.</p><nav class="pages" aria-label="Avisos"><a href="/avisos/">Índice</a><a href="/avisos/recursos.html" aria-current="page">Recursos</a><a href="/avisos/licencias.html">Licencias</a><a href="/avisos/remapeo.html">Modificación</a></nav>
+<h2>Baraja y mesa</h2><p>La aplicación dibuja los palos y los valores, y presenta en el reverso una composición triangular con cumbre, sol y olas. Los gráficos de esta versión se han creado mediante programación asistida por IA, sin que esta descripción atribuya derechos.</p>
+<p>Los retratos, las texturas y los fondos de esta edición proceden del trabajo gráfico del proyecto. La atribución técnica no acredita por sí sola derechos de explotación sobre las imágenes o el logotipo.</p>
+<h2>Iconos de la mesa</h2><p><strong>Material Icons del SDK de Flutter</strong>. Archivo íntegro de la versión de referencia, sin remapeo.</p>
+<aside>Material Icons, Regular. Copyright 2019 Google LLC. All Rights Reserved. Archivo sin cambios respecto del <a href="https://storage.googleapis.com/flutter_infra_release/flutter/fonts/3012db47f3130e62f7cc0beabff968a33cbec8d8/fonts.zip">paquete de Flutter 3.41.6</a>. Aviso adjunto MaterialIcons_LICENSE.txt: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="/avisos/NOTICES.txt">Créditos y licencias</a>.</aside><p><a href="/avisos/#a13">Consultar el aviso correspondiente</a></p>
+<h2>Tipografías</h2>
+<p><strong>Roboto 2.137</strong> · Google. Licencia Apache 2.0. <a href="/avisos/#a11">Texto de la aplicación</a> y <a href="/avisos/#a12">copia del SDK</a>.</p>
+<p><strong>Noto Sans Symbols 2.003</strong> · Noto Project Authors. Fuente de respaldo, <a href="/avisos/#a10">SIL Open Font License 1.1</a>.</p>
+<p><strong>CupertinoIcons 1.08</strong> · Paquete cupertino_icons 1.0.9. <a href="/avisos/#a14">Créditos y licencia MIT</a>.</p>
+<h2>Motor y web</h2><p><a href="/avisos/#a22">Flutter, Dart, Skia y otros componentes</a>. Los avisos agrupan dependencias de distintas plataformas. El portal incluye <a href="/avisos/licencias.html#portal">Three.js</a> y estilos de <a href="/avisos/licencias.html#tailwind">Tailwind CSS</a>.</p></main><footer><a href="#inicio">Volver arriba</a><a href="/app/">Jugar al Envite</a></footer></body></html>

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <base href="/app/">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="index,follow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Juega al Envite Canario en la beta individual contra IA. Una mesa de dos contra dos con tres jugadores virtuales.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Envite Canario">
+  <title>Envite Canario | Beta individual contra IA</title>
+  <link rel="canonical" href="https://envitecanario.es/app/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Juegos Canarios">
+  <meta property="og:url" content="https://envitecanario.es/app/">
+  <meta property="og:title" content="Envite Canario | Beta individual contra IA">
+  <meta property="og:description" content="Juega al Envite Canario en la beta individual contra IA. Una mesa de dos contra dos con tres jugadores virtuales.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Envite Canario | Beta individual contra IA">
+  <meta name="twitter:description" content="Juega al Envite Canario en la beta individual contra IA. Una mesa de dos contra dos con tres jugadores virtuales.">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="help" href="/como-jugar/" title="Juegos Canarios: guía de Envite Canario">
+  <link rel="license" href="/avisos/licencias.html">
+  <style>
+    flt-semantics[role="button"][flt-tappable]:not([aria-owns]) {overflow:hidden!important}
+    .jc-return {position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;
+      z-index:2147483646;background:#102e24;color:#ffdc94;min-height:44px;
+      padding:0 12px;display:inline-flex;align-items:center;font:600 16px system-ui;
+      text-decoration:underline;text-underline-offset:4px;pointer-events:auto}
+    .jc-return:focus-visible {outline:3px solid white;outline-offset:3px}
+    .jc-press {
+      position:fixed; z-index:2147483645; pointer-events:none; box-sizing:border-box;
+      border-radius:13% / 10%; background:rgba(0,66,62,.21);
+      box-shadow:inset 0 0 0 2px #042c29,inset 0 0 0 5px #ffda59;
+    }
+    .jc-data {
+      position:fixed;z-index:2147483645;top:max(12px,env(safe-area-inset-top));
+      right:max(12px,env(safe-area-inset-right));box-sizing:border-box;
+      max-width:min(23rem,calc(100% - 24px));max-height:calc(100vh - 24px);
+      max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+      overflow:auto;overscroll-behavior:contain;pointer-events:auto;
+      font:600 15px/1.35 system-ui;color:#fff;background:#102e24;
+      border:1px solid #8abbab;border-radius:8px;
+    }
+    .jc-data summary,.jc-data a {
+      display:flex;align-items:center;min-height:44px;padding-inline:12px;
+      color:#ffdc94;text-underline-offset:4px;cursor:pointer;
+    }
+    .jc-data summary::after {content:"";width:7px;height:7px;margin-left:10px;
+      border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+    .jc-data[open] summary::after {transform:rotate(225deg)}
+    .jc-data p {margin:0;padding:8px 12px;font-weight:400}
+    .jc-data nav {display:flex;flex-wrap:wrap}
+    .jc-data :focus-visible {outline:3px solid white;outline-offset:-3px}
+    .jc-data :is(summary,a):hover {background:#20523f}
+    html[data-jc-modal="true"] :is(.jc-return,.jc-data),
+    html[data-jc-menu="false"] .jc-data {display:none}
+    @media(orientation:portrait) {
+      .jc-data[open] {top:calc(max(12px,env(safe-area-inset-top)) + 50px);max-height:calc(100vh - 80px);
+        max-height:calc(100dvh - 80px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+    }
+    @media(orientation:landscape) {
+      .jc-data {left:max(8px,env(safe-area-inset-left));right:auto}
+      html[data-jc-menu="true"] .jc-data[open] {
+        /* Reserve half the centered menu, including its optional 360px warning. */
+        --menu-half:180px;
+        --edge:max(8px,env(safe-area-inset-left),env(safe-area-inset-right));
+        width:clamp(128px,calc(50vw - var(--menu-half) - var(--edge) - 12px),23rem);
+        overflow-wrap:anywhere;scroll-padding-top:48px;
+      }
+      .jc-data[open] summary {position:sticky;top:0;z-index:1;background-color:inherit}
+      .jc-data[open] a {min-width:0;max-width:100%;box-sizing:border-box}
+      .jc-return:focus + .jc-data {top:66px;max-height:calc(100vh - 78px)}
+    }
+    @media(orientation:landscape) and (min-width:448px) and (height < 348px) {
+      /* The short layout places the 154px header and 24px gap beside the 270px controls. */
+      html[data-jc-menu="true"] .jc-data[open] {--menu-half:224px}
+    }
+    @media(orientation:landscape) and (448px <= width < 744px) and (height < 348px) {
+      /* When the rail is narrower than 128px, scroll above the 42px side heading. */
+      html[data-jc-menu="true"] .jc-data[open] {
+        /* Buttons start at the left of the 448px row plus the 154px title and 24px gap. */
+        --menu-half:46px;
+        max-width:35vw;
+        max-height:max(104px,calc(50vh - 45px - env(safe-area-inset-top)));
+      }
+    }
+    @media(max-width:600px) {
+      .jc-data summary {padding-inline:8px;font-size:14px}
+      .jc-data summary span {display:none}
+    }
+    @media(orientation:landscape) {.jc-return:not(:focus){transform:translateY(-300%)}}
+  </style>
+</head>
+<body>
+  <a class="jc-return" href="/como-jugar/">Volver a la guía</a>
+  <details class="jc-data" open>
+    <summary>Datos<span>&nbsp;y avisos</span></summary>
+    <p>Al abrir el menú, Envite puede leer partidas de este navegador y completar un borrado pendiente. Al jugar, puede guardar progreso y estadísticas sin caducidad automática.</p>
+    <nav aria-label="Información del juego">
+      <a href="/privacidad/">Privacidad</a>
+      <a href="/cookies/">Cookies</a>
+      <a href="/informacion-legal/">Identificación</a>
+      <a href="/cookies/#borrado">Cómo borrar los datos</a>
+      <a href="/avisos/">Avisos y licencias</a>
+    </nav>
+    <noscript><p>Para jugar necesitas JavaScript. <a href="/como-jugar/">Consultar la guía</a></p></noscript>
+  </details>
+  <script>
+    if (location.search) history.replaceState(null, '', '/app/' + location.hash);
+    // With semantics enabled, a touch can reach the accessible button before
+    // Flutter sees a gesture. Paint only: never dispatch, capture or cancel input.
+    (() => {
+      const options = {capture:true, passive:true};
+      const overlay = document.createElement('div');
+      overlay.className = 'jc-press';
+      overlay.setAttribute('aria-hidden', 'true');
+      let held = null;
+      function clear() {
+        overlay.remove();
+        held = null;
+      }
+      window.addEventListener('pointerdown', event => {
+        if (held || event.pointerType !== 'touch' || !event.isPrimary ||
+            document.documentElement.dataset.jcModal === 'true') return;
+        const node = event.composedPath().find(el =>
+          el.getAttribute?.('flt-semantics-identifier')?.startsWith('jc-playable-card-'));
+        if (!node || node.getAttribute('aria-disabled') === 'true') return;
+        const rect = node.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        held = {id:event.pointerId, rect, node};
+        Object.assign(overlay.style, {left:rect.left+'px', top:rect.top+'px',
+          width:rect.width+'px', height:rect.height+'px'});
+        document.body.append(overlay);
+      }, options);
+      window.addEventListener('pointermove', event => {
+        if (held?.id !== event.pointerId) return;
+        const {rect, node} = held;
+        if (!node.isConnected || event.clientX < rect.left || event.clientX > rect.right ||
+            event.clientY < rect.top || event.clientY > rect.bottom) clear();
+      }, options);
+      for (const type of ['pointerup','pointercancel','lostpointercapture']) {
+        window.addEventListener(type, event => {
+          if (held?.id === event.pointerId) clear();
+        }, options);
+      }
+      for (const type of ['blur','pagehide','resize']) window.addEventListener(type, clear);
+      document.addEventListener('visibilitychange', clear);
+    })();
+    (() => {
+      const panel = document.querySelector('.jc-data');
+      window.addEventListener('flutter-first-frame', () => {
+        if (!panel.matches(':focus-within')) panel.open = false;
+        const closeOutside = event => {
+          if (panel.open && !panel.contains(event.target)) panel.open = false;
+        };
+        document.addEventListener('pointerdown', closeOutside, {capture:true, passive:true});
+        document.addEventListener('focusin', closeOutside, true);
+      }, {once:true});
+      panel.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && panel.open) {
+          event.preventDefault();
+          event.stopPropagation();
+          panel.open = false;
+          panel.querySelector('summary').focus();
+        }
+      });
+    })();
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

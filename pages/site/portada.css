@@ -1,0 +1,160 @@
+* {box-sizing:border-box}
+body {margin:0;background:#202020}
+a {color:inherit;text-decoration:none}
+[hidden] {display:none!important}
+.skip-link {position:fixed;z-index:5;left:8px;top:8px;background:#fff;color:#111;padding:12px}
+.skip-link:not(:focus) {transform:translateY(-160%)}
+
+/* Escena y máscaras originales del Teide, con las clases locales de portada. */
+.portal{--mask-landscape:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221672%22%20height%3D%22941%22%20viewBox%3D%220%200%201672%20941%22%3E%3Cpolygon%20fill%3D%22white%22%20points%3D%22134%2C548%20150%2C524%20205%2C508%20208%2C499%20257%2C494%20306%2C492%20366%2C499%20358%2C509%20410%2C524%20442%2C547%20432%2C566%20370%2C581%20225%2C585%20157%2C569%22%2F%3E%3Cpolygon%20fill%3D%22white%22%20points%3D%22712%2C560%20740%2C540%20790%2C528%20852%2C518%20915%2C518%20984%2C529%201034%2C547%201059%2C571%201046%2C594%201004%2C614%20937%2C628%20847%2C628%20777%2C614%20732%2C589%22%2F%3E%3Cpolygon%20fill%3D%22white%22%20points%3D%221303%2C581%201501%2C471%201653%2C482%201509%2C629%22%2F%3E%3C%2Fsvg%3E");--mask-portrait:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22941%22%20height%3D%221672%22%20viewBox%3D%220%200%20941%201672%22%3E%3Cpolygon%20fill%3D%22white%22%20points%3D%220%2C680%2025%2C632%2084%2C607%20162%2C591%20248%2C593%20332%2C611%20388%2C650%20410%2C700%20390%2C740%20327%2C767%20224%2C781%20112%2C772%2034%2C745%200%2C717%22%2F%3E%3Cpolygon%20fill%3D%22white%22%20points%3D%22594%2C851%20626%2C822%20699%2C800%20783%2C792%20871%2C799%20941%2C817%20941%2C935%20874%2C956%20777%2C962%20687%2C944%20621%2C914%20594%2C885%22%2F%3E%3Cpolygon%20fill%3D%22white%22%20points%3D%22135%2C1089%20294%2C1069%20740%2C1439%20407%2C1460%22%2F%3E%3C%2Fsvg%3E")}
+.portal{isolation:isolate;--scene-height:calc(100cqw * 941 / 1672);color:#f4f4f4;background:#202020;width:100%;height:100svh;min-height:384px;font-family:DM Sans,Arial,sans-serif;position:relative;overflow:hidden;container-type:size}
+.portal *,.portal :before,.portal :after{letter-spacing:0}
+.backdrop,.canvas{pointer-events:none;width:100%;height:100%;position:absolute;inset:0}
+.backdrop img{width:100%;height:var(--scene-height);object-fit:fill;filter:grayscale();position:absolute;bottom:0}
+.backdropColor{-webkit-mask-image:var(--mask-landscape), var(--reveal-trail,linear-gradient(transparent,transparent));mask-image:var(--mask-landscape), var(--reveal-trail,linear-gradient(transparent,transparent));-webkit-mask-size:100% var(--scene-height), 100% 100%;mask-size:100% var(--scene-height), 100% 100%;-webkit-mask-position:bottom,50%;mask-position:bottom,50%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.backdropColor img{filter:none}
+.portal[data-renderer=three] .backdropColor{visibility:hidden}
+.canvas{opacity:0}
+.portal[data-renderer=three] .canvas{opacity:1}
+.identity{top:max(32px, env(safe-area-inset-top));text-align:center;text-shadow:0 2px 10px #000,0 0 24px #000;pointer-events:none;position:absolute;left:16px;right:16px}
+.identity p{text-wrap:balance;max-width:min(42ch,100% - 250px);margin:0 auto 10px;font-size:16px;font-weight:600;line-height:1.4}
+.identity h1{margin:0;font-family:inherit;font-size:52px;font-weight:600;line-height:1.15}
+/* La luz y el PNG comparten el fondo de .portal, sin aislar el signo del Teide. */
+.identity h1 {position:relative;width:fit-content;margin-inline:auto}
+.identity h1::before {
+  content:"";position:absolute;inset:-48% -62%;
+  background:radial-gradient(ellipse closest-side at 50% 51%,
+    #fff 0%,rgba(255,255,255,.97) 38%,rgba(255,255,255,.85) 57%,
+    rgba(255,255,255,.36) 75%,rgba(255,255,255,.06) 91%,transparent 100%)
+}
+.identity p {position:relative;z-index:1}
+.logo{position:relative;mix-blend-mode:multiply;object-fit:contain;width:176px;height:176px;margin:auto;display:block}
+.card-backs{position:absolute;bottom:0;left:0;width:100%;height:var(--scene-height);pointer-events:none}
+.identity p {color:white;text-shadow:0 1px 3px #000,0 1px 6px #000,0 1px 12px #000}
+.portal a:focus-visible,.motion:focus-visible,.skip-link:focus-visible{outline-offset:3px;outline:3px solid #affff1;box-shadow:0 0 0 6px #070a0b}
+.portal a,.motion {touch-action:manipulation}
+.portal a:active,.motion:active {filter:brightness(.88)}
+.explore,.motion {
+  position:absolute;top:max(18px,env(safe-area-inset-top));min-height:44px;
+  color:#fff;background:#070a0bc9;border:1px solid #c6d8d980;cursor:pointer
+}
+.explore {
+  left:max(20px,env(safe-area-inset-left));padding:0 16px;display:flex;align-items:center;
+  gap:12px;border-radius:6px;font-size:15px;font-weight:700
+}
+.motion {right:max(20px,env(safe-area-inset-right));border-radius:50%;place-items:center;width:44px;display:grid}
+.explore:hover,.motion:hover{background:#06382f}
+.pauseIcon{border-left:3px solid;border-right:3px solid;width:10px;height:13px}
+.playIcon{border-top:7px solid #0000;border-bottom:7px solid #0000;border-left:10px solid;width:0;height:0;margin-left:3px}
+
+/* El bloque crece desde el borde inferior, sin superponer rótulos al abanico. */
+.destinations {
+  position:absolute;inset:auto 0 0;padding:24px 12px max(4px,env(safe-area-inset-bottom));
+  background:linear-gradient(transparent,#051613ed 36%,#041411 100%);
+  display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:16px
+}
+.actions {display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);width:min(100%,548px);gap:14px}
+.actions a {
+  display:flex;justify-content:center;align-items:center;gap:10px;
+  min-height:72px;padding:8px;border-radius:8px;text-align:center;line-height:1.25;
+  font-size:17px;font-weight:700;text-wrap:balance;overflow-wrap:anywhere
+}
+.actions .envite {
+  display:grid;grid-template-columns:auto minmax(0,max-content);
+  gap:2px 14px;align-content:center;text-align:left;
+  color:#201905;background:#ffca44;box-shadow:0 3px 0 #b36a12,0 6px 12px #0004
+}
+.play-mark {
+  grid-row:1/3;display:grid;place-items:center;
+  width:40px;height:40px;border-radius:50%;background:#102e24;color:#ffdc76
+}
+.play-mark::before {
+  content:"";border-block:8px solid transparent;border-left:13px solid;
+  margin-left:3px
+}
+.envite:hover,.envite:focus-visible{background:#ffe5a7}
+.actions .destinationName {font-size:21px}
+.actions .beta {font-size:15px;font-weight:500}
+.jc-guide {color:#fff;border:1px solid #cae7dd;background:#072b24fa}
+.jc-guide::after {
+  content:"";width:9px;height:9px;border:solid currentColor;
+  border-width:2px 2px 0 0;transform:rotate(45deg)
+}
+.jc-guide:hover,.jc-guide:focus-visible {background:#105342}
+.destinations section {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;
+  width:min(100%,620px);text-align:center;line-height:1.2
+}
+section .destination {padding:0 5px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;overflow-wrap:anywhere}
+section .destination + .destination {border-left:1px solid #ffffff47}
+section .destinationName {font-size:16px;font-weight:700;color:white;text-wrap:balance}
+section .beta {font-size:13px;color:#c7dad5}
+.legal {display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 12px;border-top:1px solid #ffffff30;width:min(100%,620px)}
+.legal a {display:flex;align-items:center;justify-content:center;padding:0 12px;min-height:44px;font-size:14px;color:#d4e4de}
+.legal a:hover,.legal a:focus-visible {text-decoration:underline;text-underline-offset:4px;color:#fff}
+@media (max-aspect-ratio:4/5) {
+  .portal {--scene-height:calc(100cqw * 1672 / 941)}
+  .backdropColor {-webkit-mask-image:var(--mask-portrait), var(--reveal-trail,linear-gradient(transparent,transparent));mask-image:var(--mask-portrait), var(--reveal-trail,linear-gradient(transparent,transparent))}
+}
+@media (max-width:760px), (max-aspect-ratio:4/5) {
+  .portal {min-height:550px}
+  .identity {top:max(60px,calc(env(safe-area-inset-top) + 52px))}
+  .identity p {font-size:14px;max-width:min(100%,42ch);margin-bottom:4px}
+  .logo {width:clamp(86px,14svh,118px);height:auto;aspect-ratio:1}
+  .explore,.motion {top:max(8px,env(safe-area-inset-top))}
+  .explore {left:max(12px,env(safe-area-inset-left));font-size:14px;padding-inline:12px}
+  .motion {right:max(12px,env(safe-area-inset-right))}
+}
+@media (max-width:570px) {
+  .destinations {gap:16px;padding-inline:10px}
+  .actions {gap:10px;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+  .actions a {font-size:16px;padding-inline:6px;min-height:66px}
+  .actions .envite {gap:3px 7px}
+  .play-mark {width:28px;height:28px}
+  .play-mark::before {border-block-width:6px;border-left-width:10px}
+  .actions .destinationName {font-size:16px}
+  .actions .beta {font-size:13px}
+  .jc-guide::after {display:none}
+  section .destinationName {font-size:14px}
+  section .beta {font-size:12px}
+  .legal {gap:4px}
+  .legal a {padding-inline:6px;font-size:13px}
+}
+@media (max-width:365px) {
+  .legal {justify-content:space-between;gap:0}
+  .legal a {padding-inline:1px;min-width:44px}
+  .actions .destinationName,.actions a {font-size:15px}
+  .actions .envite {grid-template-columns:minmax(0,1fr);text-align:center}
+  .play-mark {display:none}
+  .identity p {font-size:13px}
+  .destinations {gap:12px}
+}
+@media (max-height:665px) and (min-width:521px) {
+  .portal {min-height:360px}
+  .identity {top:14px}
+  .identity p {font-size:12px;margin-bottom:3px;max-width:calc(100% - 250px)}
+  .logo {width:104px;height:104px}
+  .destinations {gap:9px;padding-top:16px}
+  .actions a {min-height:56px;padding-block:5px;font-size:16px}
+  .actions .destinationName {font-size:18px}
+  .actions .beta {font-size:13px}
+}
+@media (max-height:500px) and (min-width:521px) {
+  .portal {min-height:320px}
+  .identity {top:6px}
+  .logo {width:76px;height:76px}
+  .destinations {gap:6px;padding-block:10px max(0px,env(safe-area-inset-bottom))}
+  .destinations section {width:min(100%,680px)}
+  section .destinationName {font-size:14px}
+  section .beta {font-size:12px}
+  .explore,.motion {top:8px}
+  .actions a {min-height:48px}
+  .actions .destinationName {font-size:17px}
+  .actions .envite {gap:1px 9px}
+  .play-mark {width:30px;height:30px}
+  .destinations {
+    padding-left:max(12px,env(safe-area-inset-left));
+    padding-right:max(12px,env(safe-area-inset-right))
+  }
+}
+@media (prefers-reduced-motion:reduce){.portal *,.portal :before,.portal :after{transition:none!important;animation:none!important}}

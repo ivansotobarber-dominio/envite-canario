@@ -29,32 +29,16 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-
-      - name: Instalar dependencias
-        run: npm ci
-
-      - name: Configurar URL publica
-        shell: bash
-        env:
-          CUSTOM_DOMAIN: ${{ vars.PAGES_CUSTOM_DOMAIN }}
-        run: |
-          if [[ -n "$CUSTOM_DOMAIN" ]]; then
-            echo "NEXT_PUBLIC_CUSTOM_DOMAIN=$CUSTOM_DOMAIN" >> "$GITHUB_ENV"
-            echo "NEXT_PUBLIC_SITE_URL=https://$CUSTOM_DOMAIN" >> "$GITHUB_ENV"
-            echo "NEXT_PUBLIC_BASE_PATH=" >> "$GITHUB_ENV"
-          else
-            REPOSITORY_NAME="${GITHUB_REPOSITORY#*/}"
-            echo "NEXT_PUBLIC_CUSTOM_DOMAIN=" >> "$GITHUB_ENV"
-            echo "NEXT_PUBLIC_SITE_URL=https://${GITHUB_REPOSITORY_OWNER}.github.io/${REPOSITORY_NAME}" >> "$GITHUB_ENV"
-            echo "NEXT_PUBLIC_BASE_PATH=/${REPOSITORY_NAME}" >> "$GITHUB_ENV"
-          fi
 
       - name: Exportar web estatica
-        run: npm run build:pages
+        env:
+          NEXT_PUBLIC_CUSTOM_DOMAIN: ${{ vars.PAGES_CUSTOM_DOMAIN }}
+        run: npm --offline run build:pages
 
       - name: Verificar exportacion
-        run: npm run test:pages
+        env:
+          NEXT_PUBLIC_CUSTOM_DOMAIN: ${{ vars.PAGES_CUSTOM_DOMAIN }}
+        run: npm --offline run test:pages
 
       - name: Configurar Pages
         uses: actions/configure-pages@v5
