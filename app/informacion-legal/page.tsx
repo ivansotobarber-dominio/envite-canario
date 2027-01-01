@@ -29,8 +29,6 @@ export default function LegalInformationPage() {
             <h2>Identificación del titular</h2>
             <p><strong>Titular:</strong> Iván Soto Barber.</p>
             <p><strong>Denominación del proyecto:</strong> Envite Canario.</p>
-            <p><strong>NIF:</strong> [retirado].</p>
-            <p><strong>Domicilio:</strong> [retirado].</p>
             <p>
               <strong>Correo de contacto:</strong>{" "}
               <a href="mailto:envido@envitecanario.es">envido@envitecanario.es</a>.

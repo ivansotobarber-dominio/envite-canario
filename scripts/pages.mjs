@@ -9,8 +9,8 @@ const site = join(root, "pages", "site");
 const origin = "https://envitecanario.es";
 const digest = data => createHash("sha256").update(data).digest("hex");
 const templates = new Map([
-  ["informacion-legal/index.html", ["Titular", "NIF", "Domicilio"]],
-  ["privacidad/index.html", ["Titular", "NIF", "Domicilio"]],
+  ["informacion-legal/index.html", ["Titular"]],
+  ["privacidad/index.html", ["Titular"]],
   ["cookies/index.html", ["Titular"]],
 ]);
 
@@ -109,11 +109,11 @@ function publicFields() {
   regular(directory, true);
   const text = read(join(directory, "page.tsx")).toString("utf8");
   const fields = new Map();
-  for (const [, key, value] of text.matchAll(/<strong>(Titular|NIF|Domicilio):<\/strong> ([^<>\r\n]+)\.<\/p>/g)) {
+  for (const [, key, value] of text.matchAll(/<strong>(Titular):<\/strong> ([^<>\r\n]+)\.<\/p>/g)) {
     requireThat(!fields.has(key) && value === value.trim(), "Campo legal ambiguo");
     fields.set(key, value);
   }
-  requireThat(fields.size === 3, "Formato legal distinto: revisar sin imprimir valores");
+  requireThat(fields.size === 1, "Formato legal distinto: revisar sin imprimir valores");
   return fields;
 }
 

@@ -29,8 +29,6 @@ export default function PrivacyPage() {
           <section>
             <h2>Responsable</h2>
             <p><strong>Responsable:</strong> Iván Soto Barber, titular del proyecto Envite Canario.</p>
-            <p><strong>NIF:</strong> [retirado].</p>
-            <p><strong>Domicilio:</strong> [retirado].</p>
             <p>
               Para consultas sobre privacidad o ejercicio de derechos puede escribir a{" "}
               <a href="mailto:envido@envitecanario.es">envido@envitecanario.es</a>.
